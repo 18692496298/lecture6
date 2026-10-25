@@ -30,8 +30,14 @@ class ProfileCardPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF2F4F8),
       appBar: AppBar(title: const Text('个人名片')),
-      body: Center(
-        child: Container(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          // 视口够高时垂直居中；不够高时可滚动，避免 Column 底部溢出
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Center(
+                child: Container(
           margin: const EdgeInsets.all(24),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
           decoration: BoxDecoration(
@@ -129,7 +135,11 @@ class ProfileCardPage extends StatelessWidget {
               ),
             ],
           ),
-        ),
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

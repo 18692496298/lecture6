@@ -22,6 +22,22 @@ void main() {
     expect(find.text('Flutter'), findsOneWidget);
   });
 
+  testWidgets('no overflow on short viewport (scrollable card)',
+      (tester) async {
+    // 矮视口（如浏览器窗口较矮时）卡片内容比屏幕高，必须可滚动而非溢出
+    tester.view.physicalSize = const Size(360, 500);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const ProfileCardApp());
+
+    expect(find.text('姚文婷'), findsOneWidget);
+    // 标签 initially 可能在视口外，滚动到底部后应可见
+    await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(find.text('音乐'), findsOneWidget);
+  });
+
   testWidgets('three stat blocks are evenly distributed by Expanded',
       (tester) async {
     tester.view.physicalSize = const Size(360, 800);
