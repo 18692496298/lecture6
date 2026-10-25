@@ -1,0 +1,6 @@
+﻿449586b fix: scrollable card to eliminate bottom overflow on short viewports
+ccd84ea feat: match design spec, zero overflow warnings
+da3f14b feat: card decoration & status badge
+cdb7289 fix: update template widget test for ProfileCardApp
+40992ab feat: profile skeleton with alignment
+f3ec3fe chore: flutter create lecture6 scaffold + README
