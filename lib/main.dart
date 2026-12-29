@@ -18,10 +18,7 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       title: '课堂作业六',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo), useMaterial3: true),
       home: const MainPage(),
     );
   }
@@ -33,11 +30,11 @@ class MainPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final titles = const [
-      '✅ 案例复现 · profile_card',
-      '📝 自主实践1 · 对齐任务卡',
-      '📝 自主实践2 · 弹性分配实验',
-      '📝 自主实践3 · 层叠角标',
-      '📝 自主实践4 · 容器美化',
+      '案例复现 · profile_card',
+      '自主实践1 · 对齐任务卡',
+      '自主实践2 · 弹性分配实验',
+      '自主实践3 · 层叠角标',
+      '自主实践4 · 容器美化',
     ];
     final routes = <Widget Function()>[
       () => const ProfileCardPage(),
